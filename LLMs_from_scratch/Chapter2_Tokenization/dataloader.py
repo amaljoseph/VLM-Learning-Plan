@@ -2,6 +2,9 @@ import torch
 from torch.utils.data import Dataset, DataLoader
 import tiktoken
 
+import sys
+sys.path.append("/archive/amal.joseph/MyLearnings/VLM-Learning-Plan/LLMs_from_scratch")
+sys.path.append("/archive/amal.joseph/MyLearnings/VLM-Learning-Plan/LLMs_from_scratch/Chapter2_Tokenization")
 
 
 class GPTDatasetV1(Dataset):
@@ -42,7 +45,7 @@ def create_dataloader_v1(
     return data_loader
 
 
-with open("the-verdict.txt", 'r', encoding="utf-8") as f:
+with open("./the-verdict.txt", 'r', encoding="utf-8") as f:
     raw_text = f.read()
     
 dataloader = create_dataloader_v1(
